@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>मेरे 18 भाई ❤️ — मेरी 18 कहानियाँ</title>
+<meta name="description" content="Priya की तरफ़ से उसके 18 भाइयों के लिए एक खास डिजिटल Raksha Bandhan तोहफ़ा।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== कवर लोडिंग एनिमेशन ===================== -->
+<div class="loader-screen" id="loaderScreen" aria-hidden="true">
+  <div class="loader-rakhi">🪢</div>
+  <p class="loader-line" id="loaderLine">एक छोटी सी कहानी...</p>
+</div>
+
+<!-- ===================== ambient particle canvas (stars / hearts / sparkles) ===================== -->
+<canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+<!-- ===================== लगातार गिरती हल्की पंखुड़ियाँ ===================== -->
+<div id="falling-petals" aria-hidden="true"></div>
+
+<!-- ===================== राखी धागा प्रोग्रेस (desktop signature rail) ===================== -->
+<div class="thread-rail" id="threadRail" aria-hidden="true">
+  <svg class="thread-line" viewBox="0 0 20 1000" preserveAspectRatio="none">
+    <path d="M10,0 C 2,80 18,160 10,240 C 2,320 18,400 10,480 C 2,560 18,640 10,720 C 2,800 18,880 10,960 L10,1000" />
+  </svg>
+  <div class="thread-knots" id="threadKnots"></div>
+</div>
+
+<!-- ===================== फ्लोटिंग ग्लास नेविगेशन ===================== -->
+<nav class="floating-nav" id="floatingNav" aria-label="मुख्य नेविगेशन">
+  <button class="nav-brand" data-scroll="#hero" aria-label="शुरुआत पर जाएँ">🪢</button>
+  <div class="nav-links">
+    <button class="nav-link" data-scroll="#hero">❤️<span>शुरुआत</span></button>
+    <button class="nav-link" data-scroll="#brothers">👨‍👦<span>भाई</span></button>
+    <button class="nav-link" data-scroll="#gallery">📸<span>यादें</span></button>
+    <button class="nav-link" data-scroll="#letter">💌<span>खत</span></button>
+    <button class="nav-link" data-scroll="#rakhi">🪢<span>राखी</span></button>
+    <button class="nav-link" data-scroll="#final">❤️<span>आखिरी बात</span></button>
+  </div>
+</nav>
+
+<!-- मोबाइल हैमबर्गर -->
+<button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="मेनू खोलें" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="mobile-nav-sheet" id="mobileNavSheet" aria-hidden="true">
+  <button class="nav-link" data-scroll="#hero">❤️ शुरुआत</button>
+  <button class="nav-link" data-scroll="#brothers">👨‍👦 भाई</button>
+  <button class="nav-link" data-scroll="#gallery">📸 यादें</button>
+  <button class="nav-link" data-scroll="#letter">💌 खत</button>
+  <button class="nav-link" data-scroll="#rakhi">🪢 राखी</button>
+  <button class="nav-link" data-scroll="#final">❤️ आखिरी बात</button>
+</div>
+
+<!-- ===================== संगीत प्लेयर (glass pill) ===================== -->
+<button class="music-pill" id="musicToggle" aria-pressed="false" aria-label="संगीत चलाएँ">
+  <span class="music-icon">🎵</span>
+  <span class="music-label">हमारी यादें</span>
+  <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- ===================== भाई प्रगति (top progress bar) ===================== -->
+<div class="story-progress" id="storyProgress">
+  <p class="story-progress-text" id="storyProgressText">तुमने 18 में से 0 भाइयों की कहानी देखी ❤️</p>
+  <div class="story-progress-track"><div class="story-progress-fill" id="storyProgressFill"></div></div>
+</div>
+
+<!-- ===================== HERO — सिनेमैटिक (फोटो-केंद्रित) ===================== -->
+<section id="hero" class="hero-screen hero-screen-photo" aria-label="शुरुआत">
+  <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
+
+  <div class="hero-photo-wrap reveal-hero" data-line="1">
+    <div class="hero-photo-frame" id="heroPhotoFrame">
+      <div class="hero-photo-sweep" aria-hidden="true"></div>
+      <img id="heroPhotoImg" src="assets/images/anmol/anmol3.png" alt="Priya अपने भाइयों के साथ"
+           onerror="this.closest('.hero-photo-frame').classList.add('no-photo')">
+      <div class="hero-photo-fallback" aria-hidden="true">📸<span>our Sweet photos</span></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal-hero" data-line="2">Priya ❤️ की तरफ़ से, एक डिजिटल राखी</p>
+    <h1 class="hero-title reveal-hero" data-line="3">मेरे भाई <span class="heart">❤️</span></h1>
+    <p class="hero-sub reveal-hero" data-line="4">मेरी कुछ सबसे प्यारी यादों के नाम...</p>
+    <p class="hero-line reveal-hero" data-line="5">इस Raksha Bandhan पर...<br>कुछ यादें तुम्हारे नाम। ✨</p>
+    <button class="btn btn-gold btn-glow reveal-hero" data-line="6" id="enterBtn">
+      <span>चलो... यादों का सफर शुरू करें</span> ✨
+    </button>
+  </div>
+
+  <!-- फ्रंट-पेज पर Anmol हाइलाइट -->
+  <div class="hero-anmol-highlight" id="heroAnmolHighlight">
+    <p class="hero-anmol-line" data-hline="1">और हाँ...</p>
+    <p class="hero-anmol-line" data-hline="2">एक कहानी सबसे पहले...</p>
+    <p class="hero-anmol-eyebrow" data-hline="3">❤️ और सबसे पहले...</p>
+    <h2 class="hero-anmol-name" data-hline="4">Anmol <span class="heart">❤️</span></h2>
+    <p class="hero-anmol-sub" data-hline="5">मेरा प्यारा छोटा भाई। ❤️</p>
+    <p class="hero-anmol-desc" data-hline="6">
+      जिसके साथ शिकायतें भी हैं...<br>
+      लड़ाइयाँ भी...<br>
+      मस्ती भी...<br>
+      और बहुत सारा प्यार भी।
+    </p>
+    <button class="btn btn-outline hero-anmol-cta" id="heroAnmolCta" data-hline="7">Anmol की कहानी देखो ❤️</button>
+    <span class="hero-anmol-heart hh1" aria-hidden="true">❤️</span>
+    <span class="hero-anmol-heart hh2" aria-hidden="true">❤️</span>
+    <span class="hero-anmol-heart hh3" aria-hidden="true">❤️</span>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>नीचे स्क्रॉल करें</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ===================== मुख्य साइट ===================== -->
+<main id="mainSite" class="main-site">
+
+  <!-- प्रिया की तरफ़ से -->
+  <section class="priya-intro reveal-section" aria-label="Priya की तरफ़ से">
+    <p class="reveal-line">नमस्ते भाइयों... ❤️</p>
+    <p class="reveal-line">तुम लोग सोच रहे होगे कि Priya ने आज क्या नया कांड कर दिया। 😂</p>
+    <p class="reveal-line">इस बार कांड नहीं...</p>
+    <p class="reveal-line highlight">इस बार यादें हैं।</p>
+    <p class="reveal-line">तुम सब अलग हो।</p>
+    <p class="reveal-line">किसी से मेरी ज्यादा मस्ती होती है...</p>
+    <p class="reveal-line">किसी से ज्यादा लड़ाई...</p>
+    <p class="reveal-line">किसी से दिल की बातें...</p>
+    <p class="reveal-line">किसी से बस छेड़छाड़...</p>
+    <p class="reveal-line highlight">लेकिन तुम सब मेरी जिंदगी का हिस्सा हो। ❤️</p>
+  </section>
+
+  <!-- मेमोरी काउंटर -->
+  <section class="counter-section" aria-label="यादों के आँकड़े">
+    <div class="counter-card">
+      <span class="counter-num" data-count="18">0</span>
+      <span class="counter-label">भाई ❤️</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" data-count="50">0</span>
+      <span class="counter-label">यादें 📸</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" data-count="1">0</span>
+      <span class="counter-label">परिवार 🫂</span>
+    </div>
+  </section>
+
+  <!-- भाइयों की सूची -->
+  <section id="brothers" class="brothers-section" aria-label="मेरे भाई">
+    <p class="section-eyebrow">👨‍👦 यहाँ से शुरुआत</p>
+    <h2 class="section-title">पहले अपने भाइयों से मिल लो</h2>
+    <p class="section-hint">किसी भी भाई पर टैप करो, उसकी अपनी कहानी खुलेगी। ❤️</p>
+    <div class="brothers-grid" id="brothersGrid"></div>
+  </section>
+
+  <!-- मिनी क्विज़ -->
+  <section class="quiz-section" aria-label="भाई पहचानो क्विज़">
+    <p class="section-eyebrow">🎯 छोटा सा खेल</p>
+    <h2 class="section-title">भाई पहचानो</h2>
+    <p class="section-hint">देखते हैं तुम अपने भाइयों को कितना जानते हो। 😉</p>
+    <div class="quiz-card" id="quizCard"></div>
+  </section>
+
+  <!-- फोटो वॉल -->
+  <section id="gallery" class="gallery-section" aria-label="हमारी यादों की फोटो वॉल">
+    <p class="section-eyebrow">📸 स्क्रैपबुक</p>
+    <h2 class="section-title">हमारी कुछ यादें...</h2>
+    <p class="section-hint">हर फोटो के पीछे एक कहानी है। ❤️</p>
+    <div class="photo-wall" id="photoWall"></div>
+  </section>
+
+  <!-- सिनेमैटिक मेमोरी टाइमलाइन -->
+  <section class="timeline-section reveal-section" aria-label="यादों की टाइमलाइन">
+    <h2 class="big-line">कुछ पल... जो याद रह गए ❤️</h2>
+    <div class="memory-timeline" id="memoryTimeline">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div class="timeline-item" data-side="left">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card"><span class="timeline-emoji">📸</span><p>बचपन</p></div>
+      </div>
+      <div class="timeline-item" data-side="right">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card"><span class="timeline-emoji">😂</span><p>हमारी लड़ाइयाँ</p></div>
+      </div>
+      <div class="timeline-item" data-side="left">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card"><span class="timeline-emoji">📱</span><p>फोन वाली यादें</p></div>
+      </div>
+      <div class="timeline-item" data-side="right">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card"><span class="timeline-emoji">🫂</span><p>साथ बिताए पल</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- सभी भाई फाइनल सेक्शन -->
+  <section class="all-brothers-final reveal-section" id="allFinalSection" aria-label="सभी भाइयों के लिए">
+    <div class="collage" id="collageStrip" aria-hidden="true"></div>
+    <p class="reveal-line">तुम सब अलग हो...</p>
+    <p class="reveal-line">किसी से ज्यादा मस्ती...</p>
+    <p class="reveal-line">किसी से ज्यादा लड़ाई...</p>
+    <p class="reveal-line">किसी से ज्यादा शिकायत...</p>
+    <p class="reveal-line">किसी से दिल की बातें...</p>
+    <p class="reveal-line">किसी के साथ बचपन...</p>
+    <p class="reveal-line">किसी के साथ आज की यादें...</p>
+    <p class="reveal-line">लेकिन...</p>
+    <p class="reveal-line highlight">तुम सब मेरे लिए खास हो। ❤️</p>
+    <h2 class="big-line">मेरे 18 भाई...<br>मेरी 18 अलग-अलग कहानियाँ।</h2>
+  </section>
+
+  <!-- खत सेक्शन -->
+  <section id="letter" class="letter-section" aria-label="प्रिया की चिट्ठी">
+    <p class="section-eyebrow">💌 दिल से</p>
+    <h2 class="section-title">एक चिट्ठी... सबके नाम</h2>
+    <div class="envelope-wrap">
+      <div class="envelope" id="mainEnvelope">
+        <div class="envelope-seal">🪔</div>
+        <p class="envelope-label">प्रिय भाई... ❤️</p>
+        <button class="btn btn-outline" id="openEnvelopeBtn">खोलूँ? 💌</button>
+      </div>
+      <div class="letter-paper" id="letterPaper" hidden>
+        <p class="letter-line">प्रिय भाई... ❤️</p>
+        <p class="letter-line">मैं शायद रोज नहीं कहती...</p>
+        <p class="letter-line">शायद हर बार दिखाती भी नहीं...</p>
+        <p class="letter-line">लेकिन तुम सब मेरी जिंदगी में बहुत मायने रखते हो।</p>
+        <p class="letter-line">मेरी लड़ाइयाँ, मेरी मस्ती, मेरी शिकायतें, मेरी हँसी...</p>
+        <p class="letter-line">और मेरी बहुत सारी यादों में तुम सब शामिल हो। ❤️</p>
+        <p class="letter-line letter-sign">— तुम्हारी Priya ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- गिफ्ट बॉक्स -->
+  <section class="gift-section" aria-label="गिफ्ट बॉक्स">
+    <p class="section-hint">इसमें क्या है? 👀</p>
+    <div class="gift-box-wrap">
+      <button class="gift-box" id="giftBox" aria-label="गिफ्ट खोलें">
+        <span class="gift-lid">🎀</span>
+        <span class="gift-body">🎁</span>
+      </button>
+    </div>
+    <p class="gift-cta" id="giftCta">खोलकर देखो 🎁</p>
+    <p class="gift-reveal" id="giftReveal" hidden>अरे... ये तो सिर्फ शुरुआत थी। 😂</p>
+  </section>
+
+  <!-- राखी सेरेमनी -->
+  <section id="rakhi" class="rakhi-section" aria-label="राखी सेरेमनी">
+    <div class="rakhi-glow" aria-hidden="true"></div>
+    <p class="section-eyebrow">🪢 राखी</p>
+    <div class="rakhi-illustration" id="rakhiIllustration">🪢</div>
+    <p class="rakhi-line">दूरी चाहे जितनी हो...</p>
+    <p class="rakhi-line highlight">राखी का रिश्ता दिल के पास रहता है। ❤️</p>
+    <button class="btn btn-gold btn-glow" id="tieRakhiBtn">राखी बाँधूँ? 🪢</button>
+    <p class="rakhi-done" id="rakhiDone" hidden>राखी बँध गई। ❤️</p>
+  </section>
+
+  <!-- फाइनल फोटो रिवील -->
+  <section class="final-photo-section" aria-label="फाइनल फोटो">
+    <p class="reveal-line">और अब...</p>
+    <p class="reveal-line highlight">सबसे खास तस्वीर।</p>
+    <div class="final-photo-wrap">
+      <div class="final-photo-blur" id="finalPhotoBlur"></div>
+      <button class="btn btn-outline" id="finalPhotoBtn">तस्वीर खोलो ❤️</button>
+    </div>
+  </section>
+
+  <!-- लॉक्ड / अनलॉक्ड फाइनल सरप्राइज़ -->
+  <section class="unlock-section" aria-label="आखिरी सरप्राइज़ अनलॉक">
+    <div class="unlock-card" id="unlockCard">
+      <p id="unlockLockedText">🔐 अभी कुछ कहानियाँ बाकी हैं...</p>
+      <div id="unlockDoneWrap" hidden>
+        <p id="unlockDoneText">18 में से 18 कहानियाँ पूरी! ❤️</p>
+        <p class="unlock-sub">अब तुम्हारे लिए आखिरी surprise है...</p>
+        <button class="btn btn-gold btn-glow" id="unlockFinalBtn">आखिरी सरप्राइज़ खोलो 🎁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- फाइनल मैसेज -->
+  <section id="final" class="final-message reveal-section" aria-label="अंतिम संदेश">
+    <p class="reveal-line">मैं शायद रोज नहीं कहती...</p>
+    <p class="reveal-line">शायद हर बार दिखाती भी नहीं...</p>
+    <p class="reveal-line">लेकिन तुम सब मेरी जिंदगी में बहुत मायने रखते हो।</p>
+    <p class="reveal-line">मेरी लड़ाइयाँ...</p>
+    <p class="reveal-line">मेरी मस्ती...</p>
+    <p class="reveal-line">मेरी शिकायतें...</p>
+    <p class="reveal-line">मेरी हँसी...</p>
+    <p class="reveal-line">और मेरी बहुत सारी यादों में...</p>
+    <p class="reveal-line highlight">तुम सब शामिल हो। ❤️</p>
+
+    <h2 class="final-title">
+      <span class="hidden-heart" id="hiddenHeart" title="❤️" aria-label="छुपा हुआ दिल">🪢</span>
+      Happy Raksha Bandhan मेरे सभी भाइयों को। ❤️
+    </h2>
+
+    <div class="final-lines">
+      <p>हमेशा खुश रहना।</p>
+      <p>मुझे परेशान करते रहना। 😂</p>
+      <p>मेरी शिकायतें भी करते रहना...</p>
+      <p>लेकिन मेरा साथ कभी मत छोड़ना। ❤️</p>
+    </div>
+
+    <p class="signature">ढेर सारा प्यार — Priya ❤️</p>
+
+    <span class="tiny-star" id="tinyStar" title="✨" aria-label="छुपा हुआ तारा">✨</span>
+  </section>
+
+  <!-- Anmol के लिए आखिरी खास बात -->
+  <section class="anmol-final-note reveal-section" aria-label="Anmol के लिए खास बात">
+    <div class="anmol-final-card">
+      <span class="anmol-final-heart hh1" aria-hidden="true">❤️</span>
+      <span class="anmol-final-heart hh2" aria-hidden="true">❤️</span>
+      <span class="anmol-final-heart hh3" aria-hidden="true">❤️</span>
+      <p class="reveal-line">और Anmol...</p>
+      <p class="reveal-line">तेरे लिए तो अलग से एक बात बनती है। ❤️</p>
+      <p class="reveal-line">लड़ते रहेंगे...</p>
+      <p class="reveal-line">शिकायतें करते रहेंगे...</p>
+      <p class="reveal-line">तू हमें परेशान करता रहेगा...</p>
+      <p class="reveal-line">हम तुझे परेशान करते रहेंगे। 😂</p>
+      <p class="reveal-line highlight">लेकिन तू हमेशा मेरा प्यारा छोटा भाई रहेगा। ❤️</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>यह वेबसाइट Priya ने अपने भाइयों के लिए, अपने हाथों (और थोड़ी सी coding मदद 😉) से बनाई। ❤️🪢</p>
+  </footer>
+</main>
+
+<!-- ===================== भाई विवरण मोडल ===================== -->
+<div class="brother-modal" id="brotherModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="brother-modal-inner" id="brotherModalInner">
+    <!-- JS द्वारा भरा जाएगा -->
+  </div>
+</div>
+
+<!-- गुप्त संदेश (Easter Egg 1) -->
+<div class="easter-egg" id="easterEgg" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="easter-egg-box">
+    <p class="reveal-line">एक आखिरी बात... 👀</p>
+    <p class="reveal-line">तुम सबकी शिकायतें मैं बहुत करती हूँ...</p>
+    <p class="reveal-line highlight">लेकिन किसी और को तुम्हारी शिकायत करने का हक नहीं है। 😌❤️</p>
+    <p class="reveal-line">क्योंकि आखिर तुम मेरे भाई हो।</p>
+    <button class="btn btn-outline" id="closeEasterEgg">बंद करें</button>
+  </div>
+</div>
+
+<!-- गुप्त संदेश (Easter Egg 2 — तारा) -->
+<div class="easter-egg" id="easterEgg2" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="easter-egg-box">
+    <p class="reveal-line show">तुमने मुझे ढूँढ लिया! 😂✨</p>
+    <button class="btn btn-outline" id="closeEasterEgg2">बंद करें</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none">
+  <source src="assets/music/rakhi.mp4" type="audio/mp4">
+</audio>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
